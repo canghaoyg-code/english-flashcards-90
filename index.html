@@ -1,0 +1,1953 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>90天英语闪卡</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f7f3;
+      --panel: #ffffff;
+      --panel-2: #eef4f1;
+      --text: #1e2422;
+      --muted: #68736f;
+      --line: #dfe6e0;
+      --brand: #126c5a;
+      --brand-2: #1e8b75;
+      --ink: #26314d;
+      --amber: #c47d1c;
+      --rose: #b94b5a;
+      --blue: #3f6fa7;
+      --shadow: 0 18px 50px rgba(38, 49, 77, 0.12);
+      --radius: 8px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--text);
+      letter-spacing: 0;
+    }
+
+    button, input, textarea, select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 276px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: #172420;
+      color: #f5fbf7;
+      padding: 24px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .brand {
+      display: grid;
+      gap: 8px;
+      padding: 4px 4px 16px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.1;
+      font-weight: 760;
+    }
+
+    .brand span {
+      color: #bfd4ce;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav button {
+      height: 44px;
+      border-radius: var(--radius);
+      background: transparent;
+      color: #dceae5;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 12px;
+      text-align: left;
+    }
+
+    .nav button.active,
+    .nav button:hover {
+      background: #254239;
+      color: #ffffff;
+    }
+
+    .nav .icon {
+      width: 22px;
+      text-align: center;
+      color: #93d2c2;
+      font-weight: 700;
+    }
+
+    .sidebar-stats {
+      margin-top: auto;
+      display: grid;
+      gap: 10px;
+    }
+
+    .stat-pill {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius);
+      padding: 12px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .stat-pill strong {
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    .stat-pill span {
+      color: #bfd4ce;
+      font-size: 12px;
+    }
+
+    main {
+      padding: 28px;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .title-block {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      margin: 0 0 6px;
+      color: var(--brand);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 30px;
+      line-height: 1.16;
+      color: var(--ink);
+    }
+
+    .date-text {
+      color: var(--muted);
+      margin-top: 6px;
+      font-size: 14px;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      min-height: 40px;
+      border-radius: var(--radius);
+      padding: 0 14px;
+      background: #e9eee9;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      background: var(--brand);
+      color: #fff;
+    }
+
+    .btn.primary:hover {
+      background: var(--brand-2);
+    }
+
+    .btn.ghost {
+      background: transparent;
+      border-color: var(--line);
+    }
+
+    .btn.warn {
+      background: #fff2df;
+      color: #8a4f0b;
+      border-color: #efd3aa;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.65fr);
+      gap: 20px;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .panel.pad {
+      padding: 20px;
+    }
+
+    .review-panel {
+      min-height: 540px;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      overflow: hidden;
+    }
+
+    .review-head {
+      padding: 18px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      background: #fbfcfb;
+    }
+
+    .review-head strong {
+      color: var(--ink);
+    }
+
+    .timer {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .timer time {
+      color: var(--brand);
+      min-width: 54px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-line {
+      height: 8px;
+      background: #e6ece8;
+      overflow: hidden;
+    }
+
+    .progress-line span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, var(--brand), var(--blue));
+      transition: width .25s ease;
+    }
+
+    .card-stage {
+      padding: 34px;
+      display: grid;
+      align-content: center;
+      gap: 24px;
+      min-height: 360px;
+    }
+
+    .flashcard {
+      min-height: 292px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+      padding: 30px;
+      display: grid;
+      align-content: center;
+      gap: 18px;
+      text-align: center;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+
+    .flashcard:hover {
+      transform: translateY(-2px);
+      border-color: #c4d8d0;
+    }
+
+    .tag-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 760;
+      color: #31514b;
+      background: #e6f3ef;
+    }
+
+    .tag.alt {
+      background: #edf0fa;
+      color: #3d4d83;
+    }
+
+    .front {
+      font-size: 32px;
+      color: var(--ink);
+      line-height: 1.2;
+      font-weight: 780;
+      overflow-wrap: anywhere;
+    }
+
+    .phonetic {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .back {
+      display: none;
+      gap: 12px;
+      color: var(--text);
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .flashcard.revealed .back {
+      display: grid;
+    }
+
+    .example {
+      color: #40504b;
+      background: #f4f7f5;
+      border-radius: var(--radius);
+      padding: 14px;
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .translation {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .speech-note {
+      text-align: left;
+      color: #36433f;
+      background: #eef6f2;
+      border: 1px solid #cfe3d9;
+      border-radius: var(--radius);
+      padding: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .card-controls {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .rating-row {
+      padding: 18px 20px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(120px, 1fr));
+      gap: 10px;
+      border-top: 1px solid var(--line);
+      background: #fbfcfb;
+    }
+
+    .rating-row button {
+      min-height: 52px;
+      border-radius: var(--radius);
+      color: #fff;
+      display: grid;
+      gap: 3px;
+      align-content: center;
+      font-weight: 780;
+    }
+
+    .rating-row button span {
+      font-size: 12px;
+      font-weight: 600;
+      opacity: .88;
+    }
+
+    .again { background: var(--rose); }
+    .hard { background: var(--amber); }
+    .good { background: var(--brand); }
+    .easy { background: var(--blue); }
+
+    .side-stack {
+      display: grid;
+      gap: 20px;
+    }
+
+    .panel h3 {
+      margin: 0 0 14px;
+      color: var(--ink);
+      font-size: 19px;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .metric {
+      background: #f5f8f6;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 14px;
+      min-height: 86px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 28px;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .metric span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .daily-flow {
+      display: grid;
+      gap: 10px;
+    }
+
+    .flow-item {
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px;
+      border-radius: var(--radius);
+      background: #f5f8f6;
+      border: 1px solid var(--line);
+    }
+
+    .flow-item strong {
+      display: block;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .flow-item span {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .speak-box {
+      display: grid;
+      gap: 10px;
+    }
+
+    .speak-prompt {
+      border-left: 4px solid var(--amber);
+      padding: 10px 12px;
+      background: #fff8ef;
+      color: #3f3426;
+      line-height: 1.5;
+    }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .month {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .month h3 {
+      margin: 0 0 8px;
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .month p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .week-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .week {
+      border: 1px solid var(--line);
+      background: #f8faf8;
+      border-radius: var(--radius);
+      padding: 12px;
+    }
+
+    .week strong {
+      color: var(--brand);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .week span {
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .library-tools {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) 170px 140px;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .input, .textarea, .select {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      min-height: 42px;
+      padding: 10px 12px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 94px;
+    }
+
+    .input:focus, .textarea:focus, .select:focus {
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(18, 108, 90, .12);
+    }
+
+    .table-wrap {
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: #fff;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 840px;
+    }
+
+    th, td {
+      padding: 12px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    th {
+      background: #f5f8f6;
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .small-link {
+      color: var(--brand);
+      background: transparent;
+      padding: 0;
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .form-grid .wide {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .settings-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .empty {
+      min-height: 290px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--muted);
+      padding: 30px;
+      line-height: 1.5;
+    }
+
+    .bars {
+      display: grid;
+      gap: 10px;
+    }
+
+    .bar {
+      display: grid;
+      grid-template-columns: 86px 1fr 44px;
+      gap: 10px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #e8ede9;
+      overflow: hidden;
+    }
+
+    .bar-track span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--brand);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      pointer-events: none;
+      background: #172420;
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+      transition: opacity .2s ease, transform .2s ease;
+      z-index: 10;
+      max-width: min(92vw, 520px);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 980px) {
+      .app {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        padding: 14px;
+      }
+
+      .brand {
+        border-bottom: 0;
+        padding-bottom: 0;
+      }
+
+      .brand span,
+      .sidebar-stats {
+        display: none;
+      }
+
+      .nav {
+        display: flex;
+        overflow-x: auto;
+      }
+
+      .nav button {
+        flex: 0 0 auto;
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      .grid,
+      .plan-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 700px) {
+      .topbar,
+      .actions {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .actions .btn {
+        width: 100%;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .front {
+        font-size: 25px;
+      }
+
+      .card-stage {
+        padding: 18px;
+      }
+
+      .flashcard {
+        padding: 22px;
+      }
+
+      .rating-row,
+      .metric-grid,
+      .form-grid,
+      .library-tools {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>90天英语闪卡</h1>
+        <span>每天15分钟，把高频表达练成能脱口而出的会话材料。</span>
+      </div>
+      <nav class="nav" aria-label="主导航">
+        <button class="active" data-view="review"><span class="icon">R</span>今日练习</button>
+        <button data-view="plan"><span class="icon">90</span>三月路线</button>
+        <button data-view="library"><span class="icon">C</span>卡片库</button>
+        <button data-view="stats"><span class="icon">S</span>进度</button>
+      </nav>
+      <div class="sidebar-stats">
+        <div class="stat-pill">
+          <strong id="sideStreak">0</strong>
+          <span>连续练习天数</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="sideDue">0</strong>
+          <span>现在待复习</span>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <section class="section active" id="view-review">
+        <div class="topbar">
+          <div class="title-block">
+            <p class="eyebrow">TODAY</p>
+            <h2>今日15分钟英语会话训练</h2>
+            <div class="date-text" id="todayText"></div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" id="resetTimerBtn">重置计时</button>
+            <button class="btn primary" id="startSessionBtn">开始练习</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="panel review-panel">
+            <div>
+              <div class="review-head">
+                <strong id="sessionStatus">准备开始</strong>
+                <div class="timer"><time id="timerText">15:00</time></div>
+              </div>
+              <div class="progress-line"><span id="sessionProgress"></span></div>
+            </div>
+
+            <div class="card-stage" id="cardStage">
+              <div class="empty">
+                <div>
+                  <strong>今天的卡片已经排好。</strong><br>
+                  点击开始后，先快速回忆，再翻开答案，最后按真实难度评分。
+                </div>
+              </div>
+            </div>
+
+            <div class="rating-row" id="ratingRow" hidden>
+              <button class="again" data-rating="again">忘记<span>10分钟后</span></button>
+              <button class="hard" data-rating="hard">费力<span>明天再见</span></button>
+              <button class="good" data-rating="good">记住<span>间隔增长</span></button>
+              <button class="easy" data-rating="easy">轻松<span>更久以后</span></button>
+            </div>
+          </div>
+
+          <div class="side-stack">
+            <div class="panel pad">
+              <h3>今日概况</h3>
+              <div class="metric-grid">
+                <div class="metric"><strong id="dueCount">0</strong><span>待复习</span></div>
+                <div class="metric"><strong id="newCount">0</strong><span>新卡片</span></div>
+                <div class="metric"><strong id="doneCount">0</strong><span>已完成</span></div>
+                <div class="metric"><strong id="accuracyText">0%</strong><span>今日正确率</span></div>
+              </div>
+            </div>
+
+            <div class="panel pad">
+              <h3>15分钟结构</h3>
+              <div class="daily-flow">
+                <div class="flow-item"><div class="num">1</div><div><strong>2分钟热身</strong><span>听句子并跟读，把嘴巴打开。</span></div></div>
+                <div class="flow-item"><div class="num">2</div><div><strong>9分钟闪卡</strong><span>优先复习到期卡，再补少量新卡。</span></div></div>
+                <div class="flow-item"><div class="num">3</div><div><strong>4分钟输出</strong><span>用今天的表达回答一个真实会话题。</span></div></div>
+              </div>
+            </div>
+
+            <div class="panel pad speak-box">
+              <h3>今日口语题</h3>
+              <div class="speak-prompt" id="speakPrompt"></div>
+              <button class="btn" id="nextPromptBtn">换一个题目</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="view-plan">
+        <div class="topbar">
+          <div class="title-block">
+            <p class="eyebrow">ROADMAP</p>
+            <h2>3个月会话路线</h2>
+            <div class="date-text">目标是把常用表达、听说反应和真实话题输出合在一起练。</div>
+          </div>
+        </div>
+        <div class="plan-grid" id="planGrid"></div>
+      </section>
+
+      <section class="section" id="view-library">
+        <div class="topbar">
+          <div class="title-block">
+            <p class="eyebrow">DECK</p>
+            <h2>卡片库</h2>
+            <div class="date-text">内置高频会话卡；AI示范音频不是人类录音，但会按自然连读、弱读和重音生成。</div>
+          </div>
+          <div class="actions">
+            <button class="btn ghost" id="exportBtn">导出进度</button>
+            <button class="btn ghost" id="exportAudioListBtn">导出音频清单</button>
+            <button class="btn ghost" id="importBtn">导入进度</button>
+            <button class="btn ghost" id="batchAudioBtn">批量导入音频</button>
+            <button class="btn warn" id="factoryResetBtn">重置全部</button>
+            <input type="file" id="importFile" accept="application/json" hidden>
+            <input type="file" id="audioFile" accept="audio/*" hidden>
+            <input type="file" id="batchAudioFiles" accept="audio/*" multiple hidden>
+          </div>
+        </div>
+
+        <div class="panel pad" style="margin-bottom:20px">
+          <h3>添加卡片</h3>
+          <div class="form-grid">
+            <label>英文正面<input class="input" id="newFront" placeholder="What brings you here?"></label>
+            <label>中文含义<input class="input" id="newBack" placeholder="你为什么来这里？"></label>
+            <label>分类
+              <select class="select" id="newCategory">
+                <option>日常寒暄</option>
+                <option>观点表达</option>
+                <option>工作沟通</option>
+                <option>旅行生活</option>
+                <option>修复对话</option>
+                <option>自定义</option>
+              </select>
+            </label>
+            <label>发音提示<input class="input" id="newPhonetic" placeholder="可选"></label>
+            <label class="wide">例句<textarea class="textarea" id="newExample" placeholder="I came here to improve my speaking."></textarea></label>
+          </div>
+          <div class="actions" style="margin-top:14px; justify-content:flex-start">
+            <button class="btn primary" id="addCardBtn">添加到卡片库</button>
+          </div>
+        </div>
+
+        <div class="panel pad">
+          <div class="library-tools">
+            <input class="input" id="searchInput" placeholder="搜索英文、中文、例句">
+            <select class="select" id="categoryFilter"></select>
+            <select class="select" id="stateFilter">
+              <option value="all">全部状态</option>
+              <option value="due">待复习</option>
+              <option value="new">新卡片</option>
+              <option value="learned">已学习</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>英文</th>
+                  <th>中文</th>
+                  <th>分类</th>
+                  <th>间隔</th>
+                  <th>到期</th>
+                  <th>操作</th>
+                </tr>
+              </thead>
+              <tbody id="cardTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="view-stats">
+        <div class="topbar">
+          <div class="title-block">
+            <p class="eyebrow">PROGRESS</p>
+            <h2>学习进度</h2>
+            <div class="date-text">看连续性、掌握度和类别分布，调整每天的新卡数量。</div>
+          </div>
+          <div class="settings-row">
+            <label>每日新卡
+              <select class="select" id="dailyNewLimit">
+                <option value="5">5张</option>
+                <option value="8">8张</option>
+                <option value="12">12张</option>
+              </select>
+            </label>
+            <label>朗读声音
+              <select class="select" id="voiceSelect">
+                <option value="">自动选择明亮女声</option>
+              </select>
+            </label>
+            <button class="btn" id="testVoiceBtn">试听声音</button>
+          </div>
+        </div>
+
+        <div class="grid">
+          <div class="panel pad">
+            <h3>总览</h3>
+            <div class="metric-grid">
+              <div class="metric"><strong id="totalCards">0</strong><span>总卡片</span></div>
+              <div class="metric"><strong id="learnedCards">0</strong><span>已学习</span></div>
+              <div class="metric"><strong id="matureCards">0</strong><span>成熟卡片</span></div>
+              <div class="metric"><strong id="totalReviews">0</strong><span>累计复习</span></div>
+            </div>
+          </div>
+          <div class="panel pad">
+            <h3>分类掌握</h3>
+            <div class="bars" id="categoryBars"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script>
+    const DAY = 24 * 60 * 60 * 1000;
+    const STORE = "english-flashcards-90-v1";
+    const todayKey = () => new Date().toISOString().slice(0, 10);
+    const minutesFromNow = (m) => Date.now() + m * 60 * 1000;
+    const daysFromNow = (d) => Date.now() + d * DAY;
+
+    const seedCards = [
+      ["日常寒暄", "What have you been up to lately?", "你最近在忙什么？", "I have been working on my speaking every day.", ""],
+      ["日常寒暄", "How is your day going so far?", "你今天过得怎么样？", "It has been pretty busy, but productive.", ""],
+      ["日常寒暄", "I have heard a lot about you.", "久仰/我听说过很多关于你的事。", "I have heard a lot about your project.", ""],
+      ["日常寒暄", "It is great to finally meet you in person.", "终于线下见到你真好。", "It is great to finally meet you in person after all those calls.", ""],
+      ["日常寒暄", "What brings you here?", "你为什么来这里？", "What brings you to Shanghai this week?", ""],
+      ["日常寒暄", "I am still getting used to it.", "我还在适应。", "I am still getting used to speaking English at work.", ""],
+      ["日常寒暄", "That sounds like a lot of fun.", "听起来很有意思。", "That sounds like a lot of fun. How did you get into it?", ""],
+      ["日常寒暄", "I could use some coffee.", "我真想喝点咖啡。", "I could use some coffee before the meeting.", ""],
+      ["日常寒暄", "No worries at all.", "完全没关系。", "No worries at all. We can reschedule.", ""],
+      ["日常寒暄", "I am glad you asked.", "很高兴你问了这个。", "I am glad you asked, because I was thinking about the same thing.", ""],
+
+      ["观点表达", "From my point of view, ...", "从我的角度看……", "From my point of view, consistency matters more than talent.", ""],
+      ["观点表达", "I see what you mean.", "我明白你的意思。", "I see what you mean, but I would look at it differently.", ""],
+      ["观点表达", "That is a fair point.", "这点说得有道理。", "That is a fair point. We should consider the cost.", ""],
+      ["观点表达", "I am not completely convinced.", "我还没有完全被说服。", "I am not completely convinced that this is the best option.", ""],
+      ["观点表达", "It depends on the situation.", "这取决于情况。", "It depends on the situation and the people involved.", ""],
+      ["观点表达", "The way I see it is ...", "在我看来……", "The way I see it is that we need a simpler process.", ""],
+      ["观点表达", "I would rather focus on ...", "我更愿意关注……", "I would rather focus on useful phrases than grammar rules.", ""],
+      ["观点表达", "That reminds me of ...", "这让我想起……", "That reminds me of a problem we had last month.", ""],
+      ["观点表达", "I have mixed feelings about it.", "我对此心情复杂/有两面看法。", "I have mixed feelings about remote work.", ""],
+      ["观点表达", "To be honest, ...", "说实话……", "To be honest, I need more practice before I feel confident.", ""],
+
+      ["工作沟通", "Could you walk me through it?", "你能带我过一遍吗？", "Could you walk me through the main steps?", ""],
+      ["工作沟通", "Let me double-check that.", "我再确认一下。", "Let me double-check that and get back to you.", ""],
+      ["工作沟通", "What is the main priority right now?", "现在最优先的是什么？", "What is the main priority right now for this project?", ""],
+      ["工作沟通", "I will follow up with you later today.", "我今天晚些时候再跟进你。", "I will follow up with you later today with the numbers.", ""],
+      ["工作沟通", "Can we align on the next steps?", "我们能对齐下一步吗？", "Can we align on the next steps before we end the call?", ""],
+      ["工作沟通", "I am running a little behind.", "我有点落后/晚了。", "I am running a little behind, but I will send it before noon.", ""],
+      ["工作沟通", "Let us keep it simple.", "我们把它保持简单。", "Let us keep it simple for the first version.", ""],
+      ["工作沟通", "What is the deadline for this?", "这个截止时间是什么时候？", "What is the deadline for this report?", ""],
+      ["工作沟通", "I can take care of that.", "这个我来处理。", "I can take care of that after the meeting.", ""],
+      ["工作沟通", "Could you clarify what you mean by that?", "你能澄清一下你的意思吗？", "Could you clarify what you mean by user feedback?", ""],
+
+      ["旅行生活", "Could you recommend a local restaurant?", "你能推荐一家本地餐馆吗？", "Could you recommend a local restaurant nearby?", ""],
+      ["旅行生活", "I am looking for something not too expensive.", "我在找不太贵的东西。", "I am looking for something not too expensive but comfortable.", ""],
+      ["旅行生活", "How long does it take to get there?", "到那里要多久？", "How long does it take to get there by subway?", ""],
+      ["旅行生活", "Could you say that again more slowly?", "你能再慢一点说一遍吗？", "Could you say that again more slowly, please?", ""],
+      ["旅行生活", "Is there a better way to get there?", "有没有更好的到达方式？", "Is there a better way to get there from here?", ""],
+      ["旅行生活", "I would like to make a reservation.", "我想预订。", "I would like to make a reservation for two people.", ""],
+      ["旅行生活", "Can I pay by card?", "我可以刷卡吗？", "Can I pay by card, or do you only take cash?", ""],
+      ["旅行生活", "I am just browsing, thanks.", "我只是随便看看，谢谢。", "I am just browsing, thanks. I will let you know if I need help.", ""],
+      ["旅行生活", "Could I get the check, please?", "请把账单给我好吗？", "Could I get the check, please? No rush.", ""],
+      ["旅行生活", "That is exactly what I was looking for.", "这正是我在找的。", "That is exactly what I was looking for. Thank you.", ""],
+
+      ["修复对话", "Sorry, I lost my train of thought.", "不好意思，我刚才思路断了。", "Sorry, I lost my train of thought. Let me start again.", ""],
+      ["修复对话", "Let me put it another way.", "我换个说法。", "Let me put it another way: the schedule is too tight.", ""],
+      ["修复对话", "What I mean is ...", "我的意思是……", "What I mean is that we need more context.", ""],
+      ["修复对话", "I did not catch the last part.", "最后一部分我没听清。", "I did not catch the last part. Could you repeat it?", ""],
+      ["修复对话", "Could you give me an example?", "你能给我举个例子吗？", "Could you give me an example of what good looks like?", ""],
+      ["修复对话", "Let me think for a second.", "让我想一下。", "Let me think for a second. I want to answer clearly.", ""],
+      ["修复对话", "I am not sure how to say this in English.", "我不确定这个用英语怎么说。", "I am not sure how to say this in English, but I will try.", ""],
+      ["修复对话", "Can you help me find the right word?", "你能帮我找合适的词吗？", "Can you help me find the right word for this feeling?", ""],
+      ["修复对话", "Let me check if I understood correctly.", "我确认一下我是否理解对了。", "Let me check if I understood correctly: you want a shorter version.", ""],
+      ["修复对话", "I may be missing something.", "我可能漏掉了什么。", "I may be missing something, so please correct me.", ""],
+
+      ["连接表达", "Speaking of that, ...", "说到这个……", "Speaking of that, have you tried the new app?", ""],
+      ["连接表达", "By the way, ...", "顺便说一下……", "By the way, I sent you the file yesterday.", ""],
+      ["连接表达", "The first thing that comes to mind is ...", "我首先想到的是……", "The first thing that comes to mind is the budget.", ""],
+      ["连接表达", "On top of that, ...", "除此之外……", "On top of that, we need more time for testing.", ""],
+      ["连接表达", "At the same time, ...", "与此同时……", "At the same time, we should not overcomplicate it.", ""],
+      ["连接表达", "In other words, ...", "换句话说……", "In other words, we need a clearer plan.", ""],
+      ["连接表达", "For example, ...", "例如……", "For example, we could practice five phrases a day.", ""],
+      ["连接表达", "As far as I know, ...", "据我所知……", "As far as I know, the meeting starts at ten.", ""],
+      ["连接表达", "The main reason is ...", "主要原因是……", "The main reason is that it saves time.", ""],
+      ["连接表达", "That being said, ...", "话虽如此……", "That being said, I still think it is worth trying.", ""],
+
+      ["情绪态度", "I am excited about it.", "我对此很期待。", "I am excited about the chance to work with them.", ""],
+      ["情绪态度", "I am a bit nervous, to be honest.", "说实话，我有点紧张。", "I am a bit nervous, to be honest, but I want to try.", ""],
+      ["情绪态度", "That is a relief.", "这真让人松一口气。", "That is a relief. I thought we had missed the deadline.", ""],
+      ["情绪态度", "I am proud of the progress.", "我为这些进步感到骄傲。", "I am proud of the progress I have made this month.", ""],
+      ["情绪态度", "It was worth the effort.", "这很值得付出。", "It was worth the effort even though it was hard.", ""],
+      ["情绪态度", "I feel more comfortable now.", "我现在感觉更自在了。", "I feel more comfortable speaking up now.", ""],
+      ["情绪态度", "I am not in a rush.", "我不着急。", "I am not in a rush, so take your time.", ""],
+      ["情绪态度", "I really appreciate it.", "我真的很感激。", "I really appreciate your patience.", ""],
+      ["情绪态度", "That makes sense to me.", "我觉得这说得通。", "That makes sense to me. Let us do it that way.", ""],
+      ["情绪态度", "I am open to suggestions.", "我愿意听建议。", "I am open to suggestions if you have a better idea.", ""]
+    ];
+
+    function buildExpansionCards() {
+      const topics = [
+        ["learning English", "学习英语"],
+        ["speaking with native speakers", "和母语者交流"],
+        ["meeting new people", "认识新朋友"],
+        ["making small talk", "闲聊"],
+        ["sharing personal stories", "分享个人经历"],
+        ["describing my daily routine", "描述日常安排"],
+        ["talking about work", "谈论工作"],
+        ["working with a team", "团队协作"],
+        ["asking for feedback", "寻求反馈"],
+        ["giving feedback politely", "礼貌地反馈"],
+        ["making decisions", "做决定"],
+        ["solving problems", "解决问题"],
+        ["asking for help", "寻求帮助"],
+        ["explaining an idea", "解释一个想法"],
+        ["joining a meeting", "参加会议"],
+        ["following up after a meeting", "会后跟进"],
+        ["planning my week", "规划一周"],
+        ["managing my time", "管理时间"],
+        ["building a habit", "建立习惯"],
+        ["staying consistent", "保持稳定练习"],
+        ["handling a tight schedule", "应对紧张日程"],
+        ["dealing with stress", "处理压力"],
+        ["trying something new", "尝试新事物"],
+        ["learning from mistakes", "从错误中学习"],
+        ["traveling abroad", "出国旅行"],
+        ["booking a hotel", "预订酒店"],
+        ["ordering food", "点餐"],
+        ["asking for directions", "问路"],
+        ["using public transportation", "乘坐公共交通"],
+        ["shopping for clothes", "买衣服"],
+        ["talking about hobbies", "谈论爱好"],
+        ["talking about movies", "谈论电影"],
+        ["talking about food", "谈论食物"],
+        ["talking about health", "谈论健康"],
+        ["talking about technology", "谈论科技"],
+        ["talking about the news", "谈论新闻"],
+        ["making plans with friends", "和朋友约计划"],
+        ["changing plans", "改变计划"],
+        ["saying no politely", "礼貌拒绝"],
+        ["keeping a conversation going", "让对话继续下去"]
+      ];
+
+      const patterns = [
+        ["输出训练", "I have been working on {en} lately.", "我最近一直在练习/处理{zh}。", "I have been working on {en} lately, and I can feel small improvements."],
+        ["修复对话", "I am still getting used to {en}.", "我还在适应{zh}。", "I am still getting used to {en}, so I may need a little more time."],
+        ["观点表达", "The hardest part of {en} is staying calm.", "{zh}最难的部分是保持冷静。", "The hardest part of {en} is staying calm when things move quickly."],
+        ["日常寒暄", "What do you usually do when it comes to {en}?", "说到{zh}，你通常会怎么做？", "What do you usually do when it comes to {en}? I would love to hear your approach."],
+        ["修复对话", "Could you give me a quick tip for {en}?", "你能给我一个关于{zh}的小建议吗？", "Could you give me a quick tip for {en}? I want to improve faster."],
+        ["输出训练", "I am trying to get better at {en}.", "我正在努力提高{zh}。", "I am trying to get better at {en} by practicing a little every day."],
+        ["情绪态度", "I do not feel fully confident about {en} yet.", "我对{zh}还不是完全有信心。", "I do not feel fully confident about {en} yet, but I am making progress."],
+        ["观点表达", "One thing that helped me with {en} was practicing a little every day.", "对{zh}有帮助的一件事是每天练一点。", "One thing that helped me with {en} was practicing a little every day instead of waiting for free time."],
+        ["日常寒暄", "I had an interesting experience with {en} recently.", "我最近在{zh}方面有个有意思的经历。", "I had an interesting experience with {en} recently, and it taught me a lot."],
+        ["观点表达", "I would like to hear your thoughts on {en}.", "我想听听你对{zh}的看法。", "I would like to hear your thoughts on {en} before I make a decision."],
+        ["修复对话", "Let me explain what I find difficult about {en}.", "我来解释一下我觉得{zh}难在哪里。", "Let me explain what I find difficult about {en}, because I may need some advice."],
+        ["输出训练", "If I had more time, I would focus on {en}.", "如果我有更多时间，我会专注于{zh}。", "If I had more time, I would focus on {en} and try to do it more naturally."]
+      ];
+
+      return topics.flatMap(([en, zh]) => patterns.map(([category, front, back, example]) => [
+        category,
+        front.replaceAll("{en}", en),
+        back.replaceAll("{zh}", zh),
+        example.replaceAll("{en}", en),
+        ""
+      ]));
+    }
+
+    const allSeedCards = [...seedCards, ...buildExpansionCards()];
+    const bundledAudio = {};
+
+    const prompts = [
+      "用英语介绍你今天最重要的一件事，并说出为什么重要。",
+      "描述一个你最近解决的问题，至少用到一个连接表达。",
+      "假设你刚认识一位外国朋友，用三个问题自然开启聊天。",
+      "解释你正在学习英语的原因，最后邀请对方给建议。",
+      "描述一个工作或生活计划，并说明下一步行动。",
+      "说一段你不同意某个观点但仍保持礼貌的回应。",
+      "复述今天最难的一张卡片，再换一个自己的例句。",
+      "讲一个你最近感到开心、紧张或自豪的瞬间。"
+    ];
+
+    const plan = [
+      {
+        month: "第1个月",
+        title: "反应速度",
+        desc: "先把开口卡住的问题拆掉，建立寒暄、提问、澄清和基础观点表达。",
+        weeks: [
+          ["第1周", "日常寒暄、个人介绍、跟读习惯。"],
+          ["第2周", "听不清、想词、换句话说等修复对话。"],
+          ["第3周", "观点开头、同意、部分同意、礼貌反对。"],
+          ["第4周", "每天1分钟独白，录音后只改一个问题。"]
+        ]
+      },
+      {
+        month: "第2个月",
+        title: "真实交流",
+        desc: "增加话题长度，把单句变成小段落，练习在工作和生活场景中接话。",
+        weeks: [
+          ["第5周", "工作沟通：确认、跟进、截止时间、优先级。"],
+          ["第6周", "旅行生活：餐厅、交通、购物、预约。"],
+          ["第7周", "连接表达：举例、转折、补充、总结。"],
+          ["第8周", "每天回答一个开放问题，目标60秒不中断。"]
+        ]
+      },
+      {
+        month: "第3个月",
+        title: "自然输出",
+        desc: "把表达迁移到自己的生活，让回答更像真实的人，而不是背句子。",
+        weeks: [
+          ["第9周", "讲经历：背景、冲突、行动、结果。"],
+          ["第10周", "表达情绪和态度，让语气更自然。"],
+          ["第11周", "模拟会话：提问、追问、回应、转话题。"],
+          ["第12周", "每天3分钟自由表达，复盘高频卡顿点。"]
+        ]
+      }
+    ];
+
+    let state = loadState();
+    let audioTargetId = "";
+    const audioPlayer = new Audio();
+    let session = {
+      active: false,
+      current: null,
+      queue: [],
+      initialSize: 0,
+      reviewed: 0,
+      correct: 0,
+      timer: null,
+      remaining: 15 * 60
+    };
+
+    function makeSeedCard(row, index) {
+      const seedId = "seed-" + index;
+      const packagedAudio = bundledAudio[seedId] || (location.protocol === "file:" ? "" : "audio/" + seedId + ".mp3");
+      return {
+        id: seedId,
+        category: row[0],
+        front: row[1],
+        back: row[2],
+        example: row[3],
+        phonetic: row[4],
+        createdAt: Date.now(),
+        due: Date.now() - 1,
+        interval: 0,
+        ease: 2.5,
+        reps: 0,
+        lapses: 0,
+        learned: false,
+        audio: packagedAudio,
+        audioName: packagedAudio ? "AI native-like demo" : ""
+      };
+    }
+
+    function freshState() {
+      return {
+        cards: allSeedCards.map(makeSeedCard),
+        settings: { dailyNewLimit: 8, voiceName: "" },
+        stats: {
+          totalReviews: 0,
+          daily: {},
+          streak: 0,
+          lastStudyDate: ""
+        }
+      };
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORE);
+      if (!raw) return freshState();
+      try {
+        const parsed = JSON.parse(raw);
+        const base = freshState();
+        const cardsById = new Map((parsed.cards || []).map(card => [card.id, card]));
+        const mergedSeeds = base.cards.map(seed => {
+          const existing = cardsById.get(seed.id) || {};
+          return {
+            ...seed,
+            ...existing,
+            audio: existing.audio || seed.audio || "",
+            audioName: existing.audioName || seed.audioName || ""
+          };
+        });
+        const custom = (parsed.cards || []).filter(card => !String(card.id).startsWith("seed-"));
+        return {
+          cards: [...mergedSeeds, ...custom],
+          settings: { ...base.settings, ...(parsed.settings || {}) },
+          stats: { ...base.stats, ...(parsed.stats || {}) }
+        };
+      } catch (error) {
+        console.error(error);
+        return freshState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORE, JSON.stringify(state));
+    }
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function dueCards() {
+      return state.cards
+        .filter(card => card.due <= Date.now() && card.reps > 0)
+        .sort((a, b) => a.due - b.due);
+    }
+
+    function newCards() {
+      return state.cards
+        .filter(card => card.reps === 0)
+        .sort((a, b) => a.createdAt - b.createdAt);
+    }
+
+    function buildQueue() {
+      const due = dueCards();
+      const fresh = newCards().slice(0, Number(state.settings.dailyNewLimit || 8));
+      return [...due, ...fresh];
+    }
+
+    function startSession() {
+      session.queue = buildQueue();
+      session.initialSize = session.queue.length;
+      session.reviewed = 0;
+      session.correct = 0;
+      session.active = true;
+      session.remaining = 15 * 60;
+      document.getElementById("ratingRow").hidden = false;
+      tickTimer();
+      clearInterval(session.timer);
+      session.timer = setInterval(tickTimer, 1000);
+      nextCard();
+      renderAll();
+    }
+
+    function tickTimer() {
+      const min = String(Math.floor(session.remaining / 60)).padStart(2, "0");
+      const sec = String(session.remaining % 60).padStart(2, "0");
+      document.getElementById("timerText").textContent = min + ":" + sec;
+      if (session.active && session.remaining > 0) {
+        session.remaining -= 1;
+      }
+      if (session.active && session.remaining === 0) {
+        showToast("15分钟到，完成当前卡片就可以收工。");
+      }
+    }
+
+    function resetTimer() {
+      session.remaining = 15 * 60;
+      tickTimer();
+    }
+
+    function nextCard() {
+      const stage = document.getElementById("cardStage");
+      session.current = session.queue.shift() || null;
+      if (!session.current) {
+        session.active = false;
+        clearInterval(session.timer);
+        document.getElementById("ratingRow").hidden = true;
+        stage.innerHTML = '<div class="empty"><div><strong>今天这组完成了。</strong><br>去“进度”看看掌握情况，或者添加几张你自己的真实表达。</div></div>';
+        document.getElementById("sessionStatus").textContent = "今日练习完成";
+        renderAll();
+        return;
+      }
+      stage.innerHTML = renderCard(session.current);
+      document.getElementById("sessionStatus").textContent = "正在复习 " + (session.reviewed + 1) + " / " + session.initialSize;
+      updateProgress();
+    }
+
+    function renderCard(card) {
+      const hint = pronunciationHint(card.front);
+      return `
+        <div class="flashcard" id="flashcard">
+          <div class="tag-row">
+            <span class="tag">${escapeHtml(card.category)}</span>
+            <span class="tag alt">${card.reps === 0 ? "新卡" : "复习"}</span>
+            <span class="tag alt">${card.audio ? "AI母语示范音频" : "暂无示范音频"}</span>
+          </div>
+          <div class="front">${escapeHtml(card.front)}</div>
+          ${card.phonetic ? `<div class="phonetic">${escapeHtml(card.phonetic)}</div>` : ""}
+          <div class="back">
+            <div><strong>${escapeHtml(card.back)}</strong></div>
+            <div class="example">${escapeHtml(card.example || "Try making your own sentence with this expression.")}</div>
+            ${hint ? `<div class="speech-note"><strong>自然发音：</strong>${escapeHtml(hint)}</div>` : ""}
+            <div class="translation">复述答案后，用自己的经历再造一个句子。</div>
+          </div>
+        </div>
+        <div class="card-controls">
+          <button class="btn primary" type="button" data-action="reveal">翻开答案</button>
+          <button class="btn" type="button" data-action="play">${card.audio ? "播放AI示范音频" : "机器朗读兜底"}</button>
+          <button class="btn" type="button" data-action="slow">慢速跟读</button>
+          <button class="btn" type="button" data-action="natural">自然跟读</button>
+        </div>
+      `;
+    }
+
+    function revealCurrent() {
+      const card = document.getElementById("flashcard");
+      if (card) card.classList.add("revealed");
+    }
+
+    function getVoices() {
+      if (!("speechSynthesis" in window)) return [];
+      return window.speechSynthesis.getVoices();
+    }
+
+    function voiceScore(voice) {
+      const name = voice.name.toLowerCase();
+      const lang = voice.lang.toLowerCase();
+      let score = 0;
+      if (lang.startsWith("en-us")) score += 60;
+      else if (lang.startsWith("en")) score += 40;
+      ["samantha", "ava", "allison", "susan", "victoria", "karen", "tessa", "moira", "fiona", "serena", "zoe", "google us english"].forEach((hint, index) => {
+        if (name.includes(hint)) score += 80 - index * 3;
+      });
+      ["alex", "daniel", "fred", "tom", "arthur", "oliver", "male"].forEach(hint => {
+        if (name.includes(hint)) score -= 60;
+      });
+      if (voice.default) score += 4;
+      return score;
+    }
+
+    function pickVoice() {
+      const voices = getVoices().filter(voice => voice.lang.toLowerCase().startsWith("en"));
+      if (!voices.length) return null;
+      if (state.settings.voiceName) {
+        const selected = voices.find(voice => voice.name === state.settings.voiceName);
+        if (selected) return selected;
+      }
+      return voices.slice().sort((a, b) => voiceScore(b) - voiceScore(a))[0];
+    }
+
+    function speakText(text, mode = "natural") {
+      if (!("speechSynthesis" in window)) {
+        showToast("当前浏览器不支持朗读。");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = "en-US";
+      utterance.voice = pickVoice();
+      utterance.rate = mode === "slow" ? 0.72 : 1.02;
+      utterance.pitch = mode === "slow" ? 1.04 : 1.14;
+      utterance.volume = 1;
+      window.speechSynthesis.speak(utterance);
+    }
+
+    function playCardSound(card, mode = "natural") {
+      if (!card) return;
+      const text = card.front + ". " + (card.example || "");
+      if (card.audio) {
+        window.speechSynthesis?.cancel();
+        audioPlayer.pause();
+        audioPlayer.src = card.audio;
+        audioPlayer.playbackRate = mode === "slow" ? 0.78 : 1;
+        audioPlayer.currentTime = 0;
+        audioPlayer.play().catch(() => showToast("这段录音暂时无法播放。"));
+        return;
+      }
+      speakText(text, mode);
+    }
+
+    function speakCurrent(mode = "natural") {
+      if (!session.current) return;
+      playCardSound(session.current, mode);
+    }
+
+    function pronunciationHint(text) {
+      const rules = [
+        [/what do you/i, "what do you 常会连成 whaddaya，重点放在后面的动词。"],
+        [/what have you/i, "what have you 里的 have 弱读成 /əv/，整体更像 what've you。"],
+        [/how is your/i, "how is your 常连成 how's your，your 弱读，不要每个词都重读。"],
+        [/could you/i, "could you 常听起来像 couldja，d 和 y 会粘在一起。"],
+        [/would you/i, "would you 常听起来像 wouldja，适合礼貌请求。"],
+        [/did you/i, "did you 常听起来像 didja，语速自然时会合并。"],
+        [/let me/i, "let me 在口语里常弱化成 lemme，语气放松。"],
+        [/going to/i, "going to 在随意口语里常变成 gonna，正式场合仍可清楚读 going to。"],
+        [/want to/i, "want to 常连成 wanna，t 会变轻。"],
+        [/have to/i, "have to 常听起来像 hafta，v 变成更轻的 f。"],
+        [/kind of/i, "kind of 常弱化成 kinda，适合自然闲聊。"],
+        [/a lot of/i, "a lot of 常连成 a lotta，of 弱读。"],
+        [/out of/i, "out of 常连成 outta，t 会很轻。"],
+        [/in person/i, "in person 中 n 和 p 连在一起，重音放在 person。"],
+        [/get back to you/i, "get back to you 可以按 get-back-to-you 分块，back 是重音。"],
+        [/to be honest/i, "to be honest 里的 to 弱读，honest 是重音。"],
+        [/as far as i know/i, "as far as I know 按 as-far-as / I-know 两块读，know 收尾。"]
+      ];
+      const hits = rules.filter(([pattern]) => pattern.test(text)).map(([, hint]) => hint);
+      if (hits.length) return hits.slice(0, 2).join(" ");
+      return "按意群读，不要逐词用力。先慢速跟读一次，再用自然速度模仿重音和停顿。";
+    }
+
+    function rateCurrent(rating) {
+      if (!session.current) return;
+      const card = state.cards.find(item => item.id === session.current.id);
+      if (!card) return;
+      const wasCorrect = rating === "good" || rating === "easy";
+      const oldInterval = Number(card.interval || 0);
+
+      if (rating === "again") {
+        card.lapses = (card.lapses || 0) + 1;
+        card.interval = 0;
+        card.ease = Math.max(1.3, (card.ease || 2.5) - 0.2);
+        card.due = minutesFromNow(10);
+      } else if (rating === "hard") {
+        card.interval = Math.max(1, Math.round(oldInterval * 1.2) || 1);
+        card.ease = Math.max(1.3, (card.ease || 2.5) - 0.1);
+        card.due = daysFromNow(card.interval);
+      } else if (rating === "good") {
+        card.interval = oldInterval === 0 ? 1 : Math.max(2, Math.round(oldInterval * (card.ease || 2.5)));
+        card.due = daysFromNow(card.interval);
+      } else if (rating === "easy") {
+        card.ease = Math.min(3.2, (card.ease || 2.5) + 0.15);
+        card.interval = oldInterval === 0 ? 3 : Math.max(4, Math.round(oldInterval * (card.ease || 2.5) * 1.35));
+        card.due = daysFromNow(card.interval);
+      }
+
+      card.reps = (card.reps || 0) + 1;
+      card.learned = true;
+      state.stats.totalReviews += 1;
+      session.reviewed += 1;
+      if (wasCorrect) session.correct += 1;
+      updateDailyStats(wasCorrect);
+      saveState();
+      nextCard();
+    }
+
+    function updateDailyStats(correct) {
+      const key = todayKey();
+      if (!state.stats.daily[key]) {
+        state.stats.daily[key] = { reviews: 0, correct: 0 };
+      }
+      state.stats.daily[key].reviews += 1;
+      if (correct) state.stats.daily[key].correct += 1;
+
+      if (state.stats.lastStudyDate !== key) {
+        const yesterday = new Date(Date.now() - DAY).toISOString().slice(0, 10);
+        state.stats.streak = state.stats.lastStudyDate === yesterday ? (state.stats.streak || 0) + 1 : 1;
+        state.stats.lastStudyDate = key;
+      }
+    }
+
+    function updateProgress() {
+      const done = session.reviewed;
+      const total = Math.max(1, session.initialSize);
+      document.getElementById("sessionProgress").style.width = Math.min(100, Math.round(done / total * 100)) + "%";
+    }
+
+    function renderAll() {
+      const due = dueCards().length;
+      const fresh = newCards().length;
+      const today = state.stats.daily[todayKey()] || { reviews: 0, correct: 0 };
+      const accuracy = today.reviews ? Math.round(today.correct / today.reviews * 100) : 0;
+
+      document.getElementById("todayText").textContent = new Intl.DateTimeFormat("zh-CN", { dateStyle: "full" }).format(new Date());
+      document.getElementById("dueCount").textContent = due;
+      document.getElementById("newCount").textContent = Math.min(fresh, Number(state.settings.dailyNewLimit || 8));
+      document.getElementById("doneCount").textContent = today.reviews;
+      document.getElementById("accuracyText").textContent = accuracy + "%";
+      document.getElementById("sideStreak").textContent = state.stats.streak || 0;
+      document.getElementById("sideDue").textContent = due + Math.min(fresh, Number(state.settings.dailyNewLimit || 8));
+      document.getElementById("totalCards").textContent = state.cards.length;
+      document.getElementById("learnedCards").textContent = state.cards.filter(card => card.learned).length;
+      document.getElementById("matureCards").textContent = state.cards.filter(card => (card.interval || 0) >= 21).length;
+      document.getElementById("totalReviews").textContent = state.stats.totalReviews || 0;
+      document.getElementById("dailyNewLimit").value = String(state.settings.dailyNewLimit || 8);
+      renderVoiceOptions();
+
+      if (!session.active) {
+        const total = due + Math.min(fresh, Number(state.settings.dailyNewLimit || 8));
+        document.getElementById("sessionStatus").textContent = total ? "准备开始：" + total + " 张" : "今天暂无到期卡";
+        document.getElementById("sessionProgress").style.width = "0%";
+      }
+
+      renderCategoryFilter();
+      renderPlan();
+      renderLibrary();
+      renderCategoryBars();
+    }
+
+    function renderPlan() {
+      document.getElementById("planGrid").innerHTML = plan.map(item => `
+        <article class="month">
+          <h3>${item.month} · ${item.title}</h3>
+          <p>${item.desc}</p>
+          <div class="week-list">
+            ${item.weeks.map(week => `<div class="week"><strong>${week[0]}</strong><span>${week[1]}</span></div>`).join("")}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderCategoryFilter() {
+      const select = document.getElementById("categoryFilter");
+      const previous = select.value || "all";
+      const categories = [...new Set(state.cards.map(card => card.category))].sort();
+      select.innerHTML = '<option value="all">全部分类</option>' + categories.map(cat => `<option value="${escapeAttr(cat)}">${escapeHtml(cat)}</option>`).join("");
+      select.value = categories.includes(previous) ? previous : "all";
+    }
+
+    function renderLibrary() {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const category = document.getElementById("categoryFilter").value || "all";
+      const cardState = document.getElementById("stateFilter").value || "all";
+      const rows = state.cards.filter(card => {
+        const haystack = [card.front, card.back, card.example, card.category].join(" ").toLowerCase();
+        const matchQuery = !query || haystack.includes(query);
+        const matchCategory = category === "all" || card.category === category;
+        const matchState =
+          cardState === "all" ||
+          (cardState === "due" && card.due <= Date.now()) ||
+          (cardState === "new" && card.reps === 0) ||
+          (cardState === "learned" && card.learned);
+        return matchQuery && matchCategory && matchState;
+      });
+
+      document.getElementById("cardTable").innerHTML = rows.map(card => `
+        <tr>
+          <td><strong>${escapeHtml(card.front)}</strong><br><span style="color:var(--muted)">${escapeHtml(card.example || "")}</span></td>
+          <td>${escapeHtml(card.back)}</td>
+          <td>${escapeHtml(card.category)}</td>
+          <td>${card.interval || 0} 天</td>
+          <td>${formatDue(card)}</td>
+          <td>
+            <button class="small-link" data-preview="${escapeAttr(card.id)}">${card.audio ? "播放示范" : "机器朗读"}</button>
+            · <button class="small-link" data-audio="${escapeAttr(card.id)}">${card.audio ? "换示范音频" : "加示范音频"}</button>
+            ${String(card.id).startsWith("seed-") ? "" : ` · <button class="small-link" data-delete="${escapeAttr(card.id)}">删除</button>`}
+          </td>
+        </tr>
+      `).join("") || '<tr><td colspan="6">没有匹配的卡片。</td></tr>';
+    }
+
+    function renderCategoryBars() {
+      const groups = {};
+      state.cards.forEach(card => {
+        groups[card.category] ||= { total: 0, learned: 0 };
+        groups[card.category].total += 1;
+        if (card.learned) groups[card.category].learned += 1;
+      });
+      document.getElementById("categoryBars").innerHTML = Object.entries(groups).sort().map(([cat, data]) => {
+        const pct = data.total ? Math.round(data.learned / data.total * 100) : 0;
+        return `<div class="bar"><span>${escapeHtml(cat)}</span><div class="bar-track"><span style="width:${pct}%"></span></div><strong>${pct}%</strong></div>`;
+      }).join("");
+    }
+
+    function formatDue(card) {
+      if (card.reps === 0) return "新卡";
+      const diff = card.due - Date.now();
+      if (diff <= 0) return "现在";
+      if (diff < DAY) return Math.ceil(diff / 60000) + "分钟后";
+      return Math.ceil(diff / DAY) + "天后";
+    }
+
+    function addCard() {
+      const front = document.getElementById("newFront").value.trim();
+      const back = document.getElementById("newBack").value.trim();
+      if (!front || !back) {
+        showToast("英文正面和中文含义都要填写。");
+        return;
+      }
+      state.cards.push({
+        id: "custom-" + crypto.randomUUID(),
+        category: document.getElementById("newCategory").value,
+        front,
+        back,
+        example: document.getElementById("newExample").value.trim(),
+        phonetic: document.getElementById("newPhonetic").value.trim(),
+        audio: "",
+        createdAt: Date.now(),
+        due: Date.now() - 1,
+        interval: 0,
+        ease: 2.5,
+        reps: 0,
+        lapses: 0,
+        learned: false
+      });
+      ["newFront", "newBack", "newExample", "newPhonetic"].forEach(id => document.getElementById(id).value = "");
+      saveState();
+      renderAll();
+      showToast("新卡片已添加。");
+    }
+
+    function exportState() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "english-flashcards-backup-" + todayKey() + ".json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importState(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (!Array.isArray(imported.cards)) throw new Error("Invalid backup");
+          state = imported;
+          saveState();
+          renderAll();
+          showToast("进度已导入。");
+        } catch (error) {
+          showToast("导入失败，请选择本应用导出的JSON。");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function deleteCard(id) {
+      const card = state.cards.find(item => item.id === id);
+      if (!card || String(id).startsWith("seed-")) return;
+      if (!confirm("删除这张自定义卡片？")) return;
+      state.cards = state.cards.filter(item => item.id !== id);
+      saveState();
+      renderAll();
+      showToast("卡片已删除。");
+    }
+
+    function previewCard(id) {
+      const card = state.cards.find(item => item.id === id);
+      if (!card) return;
+      playCardSound(card, "natural");
+    }
+
+    function chooseAudio(id) {
+      audioTargetId = id;
+      document.getElementById("audioFile").value = "";
+      document.getElementById("audioFile").click();
+    }
+
+    function attachAudio(file) {
+      const card = state.cards.find(item => item.id === audioTargetId);
+      if (!card || !file) return;
+      if (file.size > 1800 * 1024) {
+        showToast("这段音频太大了，建议剪到10秒以内再导入。");
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        card.audio = reader.result;
+        card.audioName = file.name;
+        saveState();
+        renderAll();
+        showToast("示范音频已添加，之后会优先播放它。");
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function exportAudioList() {
+      const header = ["card_id", "recommended_filename", "category", "front", "example", "meaning"];
+      const rows = state.cards.map(card => [
+        card.id,
+        card.id + ".mp3",
+        card.category,
+        card.front,
+        card.example || "",
+        card.back
+      ]);
+      const csv = [header, ...rows].map(row => row.map(csvCell).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "native-audio-recording-list-" + todayKey() + ".csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function csvCell(value) {
+      return '"' + String(value ?? "").replace(/"/g, '""') + '"';
+    }
+
+    function normalizeAudioId(name) {
+      return name.replace(/\.[^.]+$/, "").trim();
+    }
+
+    function batchAttachAudio(files) {
+      const list = Array.from(files || []);
+      if (!list.length) return;
+      let attached = 0;
+      let pending = list.length;
+      list.forEach(file => {
+        const id = normalizeAudioId(file.name);
+        const card = state.cards.find(item => item.id === id);
+        if (!card || file.size > 1800 * 1024) {
+          pending -= 1;
+          if (pending === 0) finishBatchAttach(attached);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          card.audio = reader.result;
+          card.audioName = file.name;
+          attached += 1;
+          pending -= 1;
+          if (pending === 0) finishBatchAttach(attached);
+        };
+        reader.onerror = () => {
+          pending -= 1;
+          if (pending === 0) finishBatchAttach(attached);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function finishBatchAttach(count) {
+      saveState();
+      renderAll();
+      showToast(count ? "已导入 " + count + " 条示范音频。" : "没有匹配到音频。文件名要像 seed-0.mp3。");
+    }
+
+    function renderVoiceOptions() {
+      const select = document.getElementById("voiceSelect");
+      if (!select) return;
+      const voices = getVoices().filter(voice => voice.lang.toLowerCase().startsWith("en"));
+      const selected = state.settings.voiceName || "";
+      select.innerHTML = '<option value="">自动选择明亮女声</option>' + voices
+        .slice()
+        .sort((a, b) => voiceScore(b) - voiceScore(a))
+        .map(voice => `<option value="${escapeAttr(voice.name)}">${escapeHtml(voice.name)} · ${escapeHtml(voice.lang)}</option>`)
+        .join("");
+      select.value = voices.some(voice => voice.name === selected) ? selected : "";
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char]));
+    }
+
+    function escapeAttr(value) {
+      return escapeHtml(value).replace(/`/g, "&#096;");
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".nav button").forEach(button => {
+        button.addEventListener("click", () => {
+          document.querySelectorAll(".nav button").forEach(item => item.classList.remove("active"));
+          document.querySelectorAll(".section").forEach(item => item.classList.remove("active"));
+          button.classList.add("active");
+          document.getElementById("view-" + button.dataset.view).classList.add("active");
+          renderAll();
+        });
+      });
+
+      document.getElementById("startSessionBtn").addEventListener("click", startSession);
+      document.getElementById("resetTimerBtn").addEventListener("click", resetTimer);
+      document.getElementById("cardStage").addEventListener("click", event => {
+        const button = event.target.closest("button[data-action]");
+        if (!button) return;
+        if (button.dataset.action === "reveal") revealCurrent();
+        if (button.dataset.action === "play") speakCurrent("natural");
+        if (button.dataset.action === "slow") speakCurrent("slow");
+        if (button.dataset.action === "natural") speakCurrent("natural");
+      });
+      document.getElementById("ratingRow").addEventListener("click", event => {
+        const button = event.target.closest("button[data-rating]");
+        if (button) rateCurrent(button.dataset.rating);
+      });
+      document.getElementById("nextPromptBtn").addEventListener("click", setPrompt);
+      document.getElementById("addCardBtn").addEventListener("click", addCard);
+      document.getElementById("exportBtn").addEventListener("click", exportState);
+      document.getElementById("exportAudioListBtn").addEventListener("click", exportAudioList);
+      document.getElementById("importBtn").addEventListener("click", () => document.getElementById("importFile").click());
+      document.getElementById("batchAudioBtn").addEventListener("click", () => document.getElementById("batchAudioFiles").click());
+      document.getElementById("importFile").addEventListener("change", event => {
+        if (event.target.files[0]) importState(event.target.files[0]);
+      });
+      document.getElementById("audioFile").addEventListener("change", event => {
+        if (event.target.files[0]) attachAudio(event.target.files[0]);
+      });
+      document.getElementById("batchAudioFiles").addEventListener("change", event => {
+        batchAttachAudio(event.target.files);
+      });
+      document.getElementById("factoryResetBtn").addEventListener("click", () => {
+        if (!confirm("重置后会清空所有进度和自定义卡片。确定继续？")) return;
+        localStorage.removeItem(STORE);
+        state = freshState();
+        saveState();
+        renderAll();
+        showToast("已重置为初始卡片库。");
+      });
+      document.getElementById("dailyNewLimit").addEventListener("change", event => {
+        state.settings.dailyNewLimit = Number(event.target.value);
+        saveState();
+        renderAll();
+      });
+      document.getElementById("voiceSelect").addEventListener("change", event => {
+        state.settings.voiceName = event.target.value;
+        saveState();
+        speakText("Hi, nice to meet you. Let's practice English together today.");
+      });
+      document.getElementById("testVoiceBtn").addEventListener("click", () => {
+        speakText("Good morning. Your English is getting clearer and more natural every day.");
+      });
+      ["searchInput", "categoryFilter", "stateFilter"].forEach(id => {
+        document.getElementById(id).addEventListener("input", renderLibrary);
+        document.getElementById(id).addEventListener("change", renderLibrary);
+      });
+      document.getElementById("cardTable").addEventListener("click", event => {
+        const read = event.target.closest("[data-preview]");
+        const audio = event.target.closest("[data-audio]");
+        const remove = event.target.closest("[data-delete]");
+        if (read) previewCard(read.dataset.preview);
+        if (audio) chooseAudio(audio.dataset.audio);
+        if (remove) deleteCard(remove.dataset.delete);
+      });
+      document.addEventListener("keydown", event => {
+        if (document.activeElement.matches("input, textarea, select")) return;
+        if (event.code === "Space") {
+          event.preventDefault();
+          revealCurrent();
+        }
+        if (["Digit1", "Digit2", "Digit3", "Digit4"].includes(event.code) && session.current) {
+          const ratings = ["again", "hard", "good", "easy"];
+          rateCurrent(ratings[Number(event.code.replace("Digit", "")) - 1]);
+        }
+      });
+    }
+
+    function setPrompt() {
+      const index = Math.floor(Math.random() * prompts.length);
+      document.getElementById("speakPrompt").textContent = prompts[index];
+    }
+
+    bindEvents();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = renderVoiceOptions;
+      renderVoiceOptions();
+    }
+    setPrompt();
+    renderAll();
+    tickTimer();
+  </script>
+</body>
+</html>
